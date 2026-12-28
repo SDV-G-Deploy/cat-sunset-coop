@@ -4,8 +4,8 @@
 <meta name="theme-color" content="#19152e"><title>Коты заката • Вместе против теней</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2350ebcd' d='M2 3L11 8H21L30 3V21Q29 30 16 30T2 21'/%3E%3Cpath stroke='%2319152e' stroke-width='4' d='M10 14v6M22 14v6'/%3E%3C/svg%3E">
 <style>body{color:ivory;background:#19152e;margin:0}#boot{z-index:100;text-align:center;background:#19152e;place-content:center;padding:10vw;font:600 18px system-ui;display:grid;position:fixed;inset:0}#boot[hidden]{display:none}</style>
-  <script type="module" crossorigin src="./assets/index-BbM92GuK.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-W91vClx1.css">
+  <script type="module" crossorigin src="./assets/index-BXyUAtMB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cbp4cxbg.css">
 </head><body>
 <div id="boot" role="status">Коты заката · Загружаем игру…</div>
 <script>
@@ -20,7 +20,7 @@ setTimeout(()=>{if(boot.textContent.includes('…'))fail('Долгая загр�
 <canvas id="game" tabindex="0"></canvas>
 <header>
 <button id="crew" title="Комната"><i data-lucide="users"></i><span id="members">1 / 4</span><small id="room"></small></button>
-<button id="home" aria-label="Выйти в меню" title="Выйти в меню" hidden><i data-lucide="house"></i></button><div class="spacer"></div>
+<button id="town" title="Мой город"><i data-lucide="building-2"></i>Город</button><button id="home" aria-label="Выйти в меню" title="Выйти в меню" hidden><i data-lucide="house"></i></button><div class="spacer"></div>
 <button id="sound" aria-label="Звук"></button>
 <button id="help" aria-label="Как играть"><i data-lucide="circle-help"></i></button>
 <button id="diag" aria-label="Диагностика" title="Диагностика"><i data-lucide="activity"></i></button>
@@ -28,21 +28,21 @@ setTimeout(()=>{if(boot.textContent.includes('…'))fail('Долгая загр�
 </header>
 <section id="lobby">
 <h1>КОТЫ<br><em>ЗАКАТА</em></h1>
-<p>Защити остров от ночных теней!</p>
+<p>Зажги город звёздами!</p>
 <button class="primary" id="start"><i data-lucide="play"></i><span>Играть</span></button>
 <div class="row"><button id="invite"><i data-lucide="user-plus"></i>Пригласить</button><button id="join"><i data-lucide="ticket"></i>По коду</button></div>
 <small id="best"></small>
 </section>
 <section id="battle" hidden>
-<div id="progress"><div id="wave"></div><div id="trail" aria-hidden="true"></div></div>
-<div id="stats"><span id="hp"></span><span id="wool"><i data-lucide="orbit"></i><span id="charge"></span></span><span id="dashbar"><i data-lucide="zap"></i><span id="dashtext"></span></span></div>
+<div id="progress"><div id="wave"></div><div id="trail" aria-hidden="true"><i></i></div></div>
+<div id="stats"><span id="hp"></span><span id="action"></span><span id="wool"><i data-lucide="orbit"></i><span id="charge"></span></span><span id="dashbar"><i data-lucide="zap"></i><span id="dashtext"></span></span></div>
 <div id="hint" role="status"></div>
 <div id="banner" hidden><span id="act"></span><strong id="intro"></strong></div>
 <div id="touch">
 <button id="left" aria-label="Влево"><i data-lucide="arrow-left"></i></button>
 <button id="right" aria-label="Вправо"><i data-lucide="arrow-right"></i></button>
 <button id="pounce" aria-label="Рывок"><i data-lucide="zap"></i><span></span></button>
-<button id="jump" aria-label="Прыжок"><i data-lucide="arrow-up"></i></button>
+<button id="fire" aria-label="Огонь"><i data-lucide="crosshair"></i><span>Огонь</span></button><button id="jump" aria-label="Прыжок"><i data-lucide="arrow-up"></i></button>
 </div>
 </section>
 <section id="overlay" hidden>
@@ -53,7 +53,7 @@ setTimeout(()=>{if(boot.textContent.includes('…'))fail('Долгая загр�
 <button><span></span><strong></strong><small></small><b></b></button>
 </div>
 <div id="recap"></div>
-<button id="retry" class="primary"><i data-lucide="rotate-ccw"></i>Ещё раз</button>
+<button id="retry" class="primary"><i data-lucide="rotate-ccw"></i><span>Повторить ночь</span></button><button id="fresh">С первой ночи</button>
 <button id="menu">В меню</button>
 </section>
 </main>
@@ -61,14 +61,14 @@ setTimeout(()=>{if(boot.textContent.includes('…'))fail('Долгая загр�
 <dialog id="guide" aria-labelledby="guide-title">
 <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
 <h2 id="guide-title">Как играть</h2>
-<p>Пройди 9 волн и победи трёх боссов. Ищи стрелку над своим котом. Он стреляет сам, но если долго стоять, стреляет втрое реже.</p>
+<p>Найди золотую звезду и отнеси её к бирюзовому маяку. Если друг рядом, передай ему звезду. Тогда она даст два очка! Второй пас добавит взрыв у маяка, третий — 5 секунд быстрой стрельбы для всех. Перед следующим пасом подержи звезду секунду или отбеги подальше.</p>
 <section class="keylist">
 <div><kbd>A D</kbd> <kbd>← →</kbd><span>Беги по крышам</span></div>
 <div><kbd>Пробел</kbd> <kbd>↑</kbd><span>Нажми дважды для двойного прыжка</span></div>
-<div><kbd>E</kbd> <kbd>Shift</kbd><span>Рывок в сторону взгляда</span></div>
+<div><kbd>F</kbd> <kbd>X</kbd><span>Держи для стрельбы. Со звездой нажми для паса</span></div><div><kbd>E</kbd> <kbd>Shift</kbd><span>Рывок в сторону взгляда</span></div>
 </section>
-<p class="touch-only">На экране жми стрелки и молнию. Можно бежать и прыгать одновременно.</p>
-<details open><summary>Как победить тень?</summary><p>Прыгни на неё сверху или проскочи насквозь рывком. Молния покажет, когда рывок снова готов.</p></details>
+<p class="touch-only">Держи «Огонь», прицел работает сам. Молния делает рывок, стрелка вверх — прыжок.</p>
+<details open><summary>Как передать звезду?</summary><p>Коснись звезды, чтобы взять её. Пока несёшь звезду, стрелять нельзя. Нажми «Пас» или F рядом с другом. Если никого нет, бросишь звезду вперёд.</p></details><details><summary>Что будет после маяка?</summary><p>Каждую ночь тебя ждут три испытания. Следи за заданием вверху. Встань в круг, лови падающие звёзды или победи босса. После босса начнётся новая ночь.</p></details><details><summary>Как победить тень?</summary><p>Прыгни на неё сверху или проскочи насквозь рывком. Молния покажет, когда рывок снова готов.</p></details>
 <details><summary>Как играть с клубком?</summary><p>Ударь клубок рывком. Передавайте его друг другу, чтобы накопить заряд. Заряженный клубок поднимает упавшего кота.</p></details>
 <details><summary>Как помочь другу?</summary><p>Побудь рядом с упавшим котом, чтобы поднять его быстрее. Прыгни на друга, и оба будете стрелять чаще ещё 4 секунды.</p></details>
 <details><summary>Как позвать друзей?</summary><p id="mode"></p><p>Нажми «Пригласить» и отправь ссылку. Новая комната может начать игру заново.</p></details>
@@ -78,3 +78,4 @@ setTimeout(()=>{if(boot.textContent.includes('…'))fail('Долгая загр�
 <h2 id="quit-title">Выйти в меню?</h2><p id="quit-text"></p>
 <div><button id="stay" class="primary">Остаться</button><button id="replay">Заново</button><button id="exit">Выйти</button></div>
 </dialog></body></html>
+
