@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#19152e"><title>Коты заката • Вместе против теней</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2350ebcd' d='M2 3L11 8H21L30 3V21Q29 30 16 30T2 21'/%3E%3Cpath stroke='%2319152e' stroke-width='4' d='M10 14v6M22 14v6'/%3E%3C/svg%3E">
+<style>body{color:ivory;background:#19152e;margin:0}#boot{z-index:100;text-align:center;background:#19152e;place-content:center;padding:10vw;font:600 18px system-ui;display:grid;position:fixed;inset:0}#boot[hidden]{display:none}</style>
+  <script type="module" crossorigin src="./assets/index-Db9ds-Mv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Brz5q8un.css">
+</head><body>
+<div id="boot" role="status">Коты заката · Загружаем игру…</div>
+<script>
+const boot=document.getElementById('boot');
+function fail(reason){if(!boot.hidden)boot.textContent='Не удалось запустить игру. Открой ссылку в Chrome или Safari. '+reason}
+addEventListener('error',e=>{if(e.message||e.target?.tagName==='SCRIPT')fail(e.message||'Файл игры недоступен')},true);
+addEventListener('unhandledrejection',e=>fail(e.reason));
+if(!window.WebAssembly)fail('Нет WebAssembly');
+setTimeout(()=>{if(boot.textContent.includes('…'))fail('Долгая загрузка. Проверь интернет.')},30000);
+</script>
+<main id="stage">
+<canvas id="game" tabindex="0"></canvas>
+<header>
+<button id="crew" title="Комната"><i data-lucide="users"></i><span id="members">1 / 4</span><small id="room"></small></button>
+<div class="spacer"></div>
+<button id="sound" aria-label="Звук"></button>
+<button id="help" aria-label="Как играть"><i data-lucide="circle-help"></i></button>
+<button id="diag" aria-label="Диагностика" title="Диагностика"><i data-lucide="activity"></i></button>
+<button id="full" aria-label="На весь экран"><i data-lucide="maximize"></i></button>
+</header>
+<section id="lobby">
+<h1>КОТЫ<br><em>ЗАКАТА</em></h1>
+<p>Защити остров от ночных теней!</p>
+<button class="primary" id="start"><i data-lucide="play"></i><span>Играть</span></button>
+<div class="row"><button id="invite"><i data-lucide="user-plus"></i>Пригласить</button><button id="join"><i data-lucide="ticket"></i>По коду</button></div>
+</section>
+<section id="battle" hidden><div id="wave"></div><div id="hp"></div><div id="hint"></div>
+<div id="touch"><button id="left" aria-label="Влево"><i data-lucide="arrow-left"></i></button><button id="right" aria-label="Вправо"><i data-lucide="arrow-right"></i></button><button id="jump" aria-label="Прыжок"><i data-lucide="arrow-up"></i></button></div>
+</section>
+<section id="overlay" hidden><h2 id="heading"></h2><p id="detail"></p><div id="cards">
+<button><i data-lucide="flame"></i>Сила<small>Больше урона</small></button>
+<button><i data-lucide="zap"></i>Темп<small>Чаще стреляй</small></button>
+<button><i data-lucide="sparkles"></i>Веер<small>Больше искр</small></button>
+</div><button id="retry" class="primary">Ещё раз</button></section>
+</main>
+<div id="rotate">Поверни телефон для игры на весь экран</div>
+<dialog id="guide"><h2>Как играть</h2><p>Продержитесь 6 волн и одолейте босса. Коты сами стреляют по ближайшей тени.</p><p>← → или A / D — бег. Пробел или ↑ — прыжок. Нажми ещё раз в воздухе для двойного прыжка. Прыгай на тени сверху!</p><p>Подойди к упавшему другу, чтобы быстрее его поднять. Между волнами выбери усиление.</p><p id="mode"></p><form method="dialog"><button class="primary">Понятно</button></form></dialog></body></html>
+
